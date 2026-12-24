@@ -2,9 +2,9 @@
 
 ## What This Library Provides
 
-This release packages a standalone Lean 4 development of modular curves,
-degree-zero Picard groups, Hecke correspondences, cusp-form periods, Tate
-modules, and attached Galois representations.
+This release packages a standalone Lean 4 source distribution covering
+modular curves, degree-zero Picard groups, Hecke correspondences, cusp-form
+periods, Tate modules, and attached Galois representations.
 
 The eight exported roots cover:
 
@@ -37,11 +37,15 @@ This release does not claim:
 
 ## Provenance and Attribution
 
-Parts of the supporting definitions and infrastructure are adapted from
-upstream formalization projects. The Apache 2.0 license and the notices in
-`LICENSE`, `NOTICE`, `Definitions/LICENSE`, `Definitions/NOTICE`, and
-`Definitions/ATTRIBUTION.md` are retained with the distributed source.
+The mathematical corpus includes adapted material from
+[`anthropics/fermats-last-theorem`](https://github.com/anthropics/fermats-last-theorem)
+at commit `6e837e75355538c7f80bab5b956861e86c4eacc2` and from other upstream
+formalization projects identified in the retained notices and attribution
+tables. The Apache 2.0 license and the notices in `LICENSE`, `NOTICE`,
+`Definitions/LICENSE`, `Definitions/NOTICE`, and `Definitions/ATTRIBUTION.md`
+accompany the distributed source.
 
-The package-facing API, module selection, dependency manifest, documentation,
-and verification driver form the `v0.1.0` release.
+The release-specific packaging contributions are the module selection, public
+API surface, dependency manifest, documentation, and verification driver. No
+exclusive-priority claim is made for the underlying mathematical developments.
 

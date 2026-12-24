@@ -1,5 +1,10 @@
 # Architecture
 
+This document describes the structure of the extracted source distribution.
+It is not a priority or authorship statement: the mathematical corpus includes
+adapted public upstream material documented in `NOTICE` and
+`Definitions/ATTRIBUTION.md`.
+
 ## Mathematical Model
 
 The library uses function fields and Laurent-series models

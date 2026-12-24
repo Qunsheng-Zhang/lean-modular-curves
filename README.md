@@ -1,12 +1,28 @@
 # Lean Modular Curves
 
-A Lean 4 library for the modular curve \(X_0(N)\), its Jacobian \(J_0(N)\),
-Hecke correspondences and operators, cusp-form periods, and integral and
-rational Tate modules.
+A standalone source distribution of Lean 4 infrastructure for the modular
+curve \(X_0(N)\), its Jacobian \(J_0(N)\), Hecke correspondences and operators,
+cusp-form periods, and integral and rational Tate modules.
 
-The library is built on Lean 4 and Mathlib. Version `v0.1.0` provides a
-self-contained source closure of 1,429 modules around eight exported interface
-theorems.
+Version `v0.1.0` selects a self-contained closure of 1,429 modules around eight
+exported interface theorems.
+
+## Status and Provenance
+
+This repository is a repackaging and API-extraction release, not an original
+upstream formalization or a claim of mathematical priority. The selected proof
+corpus is derived in substantial part from the publicly available Anthropic
+FLT project
+[`anthropics/fermats-last-theorem`](https://github.com/anthropics/fermats-last-theorem)
+at commit `6e837e75355538c7f80bab5b956861e86c4eacc2`, together with other
+upstream material identified in [`NOTICE`](NOTICE) and
+[`Definitions/ATTRIBUTION.md`](Definitions/ATTRIBUTION.md).
+
+The release-specific work consists of selecting the dependency closure,
+organizing the public import surface, preparing source manifests and axiom
+checks, and writing the accompanying documentation. It does not assert that
+the underlying mathematical proofs were first produced here or remain
+unpublished elsewhere.
 
 ## Highlights
 
