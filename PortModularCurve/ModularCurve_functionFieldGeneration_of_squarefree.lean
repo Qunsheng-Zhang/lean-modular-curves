@@ -1,0 +1,76 @@
+/- Adapted from Anthropic FLT 6e837e75 (Apache-2.0). -/
+import Level50IndexDefs
+import PortModularCurve.ModularCurve_finrank_adjoin_jqN_eq_of_squarefree
+import PortModularCurve.ModularCurve_relfinrank_full_of_squarefree
+import PortModularCurve.ModularCurve_relfinrank_modularFunctionField
+import PortModularCurve.ModularCurve_functionFieldGeneration_iff_full_eq
+import PortModularCurve.ModularCurve_dedekindPsi_of_squarefree
+import Mathlib.FieldTheory.Relrank
+import Mathlib.FieldTheory.Minpoly.Field
+import Level50Port
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+set_option linter.style.haveILetI false
+set_option linter.unusedSectionVars false
+set_option linter.unusedSimpArgs false
+set_option linter.unreachableTactic false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option warn.classDefReducibility false
+set_option linter.deprecated false
+set_option linter.overlappingInstances false
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace P2MW.S_ModularCurve_functionFieldGeneration_of_squarefree
+attribute [-simp] ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
+
+noncomputable section
+
+p2m_open "ModularCurve P2MW.S_ModularCurve_functionFieldGeneration_of_squarefree.ModularCurve ModularCurve.PhiGen"
+open scoped IntermediateField
+
+namespace ModularCurve p2m_export "ModularCurve" "jq jqN dedekindPsi ModularPolynomialData FunctionFieldGeneration modularFunctionField adjoin_jq_le algebraMap_comp_evalAtJGen ModularPolynomialData.toAdjoin modularFunctionFieldFull modularFunctionField_le_full PhiIrreducible finrank_adjoin_jqN_eq_of_squarefree relfinrank_full_of_squarefree relfinrank_modularFunctionField functionFieldGeneration_iff_full_eq dedekindPsi_of_squarefree" end ModularCurve
+p2m_open_scoped "ModularCurve" in
+private theorem ModularCurve.functionFieldGeneration_of_squarefree (N : ℕ) [NeZero N] (hN : Squarefree N) : FunctionFieldGeneration N := by
+  rw [functionFieldGeneration_iff_full_eq]
+  refine le_antisymm ?_ (modularFunctionField_le_full N)
+  have hψ : 0 < dedekindPsi N := by
+    rw [dedekindPsi_of_squarefree hN]; exact Finset.prod_pos fun p _ => Nat.succ_pos p
+  have h1 : IntermediateField.relfinrank ℚ⟮jq⟯ (modularFunctionField N) = dedekindPsi N := by
+    rw [relfinrank_modularFunctionField, finrank_adjoin_jqN_eq_of_squarefree N hN]
+  have hmul := IntermediateField.relfinrank_mul_relfinrank (adjoin_jq_le N) (modularFunctionField_le_full N)
+  rw [h1, relfinrank_full_of_squarefree N hN] at hmul
+  have hone : IntermediateField.relfinrank (modularFunctionField N) (modularFunctionFieldFull N) = 1 :=
+    (Nat.eq_of_mul_eq_mul_left hψ (hmul.trans (Nat.mul_one _).symm))
+  exact IntermediateField.relfinrank_eq_one_iff.mp hone
+
+p2m_open_scoped "ModularCurve" in
+private theorem ModularCurve.phiIrreducible_of_squarefree (N : ℕ) [NeZero N] (hN : Squarefree N) (data : ModularPolynomialData N) : PhiIrreducible data := by
+  have hroot : Polynomial.aeval (jqN N) data.toAdjoin = 0 := by
+    rw [ModularPolynomialData.toAdjoin, Polynomial.aeval_def, Polynomial.eval₂_map, algebraMap_comp_evalAtJGen]
+    exact data.eval_eq_zero
+  have hint : IsIntegral ℚ⟮jq⟯ (jqN N) := ⟨_, data.toAdjoin_monic, by rwa [Polynomial.aeval_def] at hroot⟩
+  have hdeg : (minpoly ℚ⟮jq⟯ (jqN N)).natDegree = dedekindPsi N := by
+    rw [← IntermediateField.adjoin.finrank hint]; exact finrank_adjoin_jqN_eq_of_squarefree N hN
+  have heq : data.toAdjoin = minpoly ℚ⟮jq⟯ (jqN N) := by
+    refine Polynomial.eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) data.toAdjoin_monic
+      (minpoly.dvd _ _ hroot) ?_
+    rw [hdeg, ModularPolynomialData.toAdjoin, data.monic.natDegree_map, data.natDegree_eq]
+  rw [PhiIrreducible, heq]
+  exact minpoly.irreducible hint
+
+open _root_.ModularCurve _root_.P2MW.S_ModularCurve_functionFieldGeneration_of_squarefree.ModularCurve in
+
+theorem solution (N : ℕ) [NeZero N] (hN : Squarefree N) : FunctionFieldGeneration N :=
+  ModularCurve.functionFieldGeneration_of_squarefree N hN
+
+#print axioms solution
+
+end
+end P2MW.S_ModularCurve_functionFieldGeneration_of_squarefree
+
+attribute [-instance] ModularCurve.PhiGen.instNeZeroPhiGenCosetA
+attribute [-simp] ModularCurve.evalAtJqN_X ModularCurve.qTwistFun_coeff ModularCurve.swapBivar_C_X ModularCurve.PhiGen.cosetA_succ ModularCurve.qTwist_coeff ModularCurve.PhiGen.cosetB_zero ModularCurve.PhiGen.cosetA_zero ModularCurve.qTwist_single ModularCurve.swapBivar_X ModularCurve.aeval_toRingHom_X ModularCurve.PhiGen.cosetB_succ ModularCurve.coeffEmb_coeff ModularCurve.coeffMap_coeff ModularCurve.coeffMap_id ModularCurve.coeffMap_single ModularForm.val_heckeDiagMatrix ModularForm.heckeU_zero ModularForm.heckeU_zero_left ModularForm.heckeT_zero ModularForm.val_heckeMatrix ModularForm.heckeMatrix_zero ModularForm.heckeT_zero_left ModularForm.heckeDiagMatrix_zero ModularForm.val_upperTriangularGL
+
+open ModularCurve
+theorem ModularCurve.functionFieldGeneration_of_squarefree (N : ℕ) [NeZero N] (hN : Squarefree N) : FunctionFieldGeneration N := by level50_revert_exact @_root_.P2MW.S_ModularCurve_functionFieldGeneration_of_squarefree.solution

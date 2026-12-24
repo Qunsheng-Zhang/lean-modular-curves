@@ -1,0 +1,57 @@
+ModularCurve.heckeInputsAll (N : ℕ) [NeZero N] : ModularCurve.HeckeInputsAll N
+ModularCurve.heckeOperatorsCommuteBar (N : ℕ) [NeZero N] : ModularCurve.HeckeOperatorsCommuteBar N
+ModularCurve.moduleFinite_padicInt_tateModule_jZero (N p : ℕ) [NeZero N] [Fact (Nat.Prime p)] :
+  Module.Finite ℤ_[p] ↥(TateModule p (ModularCurve.JZero N))
+ModularCurve.exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two (N p : ℕ) [NeZero N]
+  [Fact (Nat.Prime p)] (hin : ModularCurve.HeckeInputsAll N) (hcomm : ModularCurve.HeckeOperatorsCommuteBar N) :
+  ∃ T x x_1 φ e,
+    Algebra.adjoin ℚ_[p] (Set.range ⇑φ) = ⊤ ∧
+      ∀ (t : ModularCurve.HeckeAlg) (v : ModularCurve.RationalTateModule p (ModularCurve.JZero N)),
+        e (((ModularCurve.rationalHeckeRep p (ModularCurve.JZero N)) t) v) = φ t • e v
+ModularCurve.exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice (N : ℕ) [NeZero N]
+  (hinC : ∀ (ℓ : Nat.Primes), ModularCurve.HeckeInputsAlong ℂ N ↑ℓ) (hst : ModularCurve.PeriodLatticeHeckeStable N) :
+  ∃ v,
+    ∀ (ℓ : Nat.Primes)
+      (z : AlgebraicCurve.Pic0 ℂ ↥(ModularCurve.laurentBaseChange ℂ (ModularCurve.modularFunctionFieldFull N)))
+      (φ : Module.Dual ℂ (CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma0 N)) 2)),
+      v z = Submodule.Quotient.mk φ →
+        v ((ModularCurve.heckeOperatorAlong ℂ N ↑ℓ) z) =
+          Submodule.Quotient.mk (((ModularCurve.dualHeckeRep N) (ModularCurve.heckeGen ℓ)) φ)
+ModularCurve.periodMap_injective {N : ℕ} [NeZero N] : Function.Injective (ModularCurve.periodMap N)
+ModularCurve.eichlerShimura_dim_parabolic (N : ℕ) [NeZero N] :
+  Module.finrank ℂ ↥(ModularCurve.Period.parabolicHoms ℂ (CongruenceSubgroup.Gamma0 N) ℂ) =
+    2 * Module.finrank ℂ (CuspForm (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma0 N)) 2)
+ModularCurve.exists_galoisRepAdic_charpoly_frobenius_of_heckeChar (N p : ℕ) [NeZero N] [Fact (Nat.Prime p)] (O : Type)
+  [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
+  (i₀ : ℤ_[p] →+* O) (hpO : ↑p ∈ IsLocalRing.maximalIdeal O)
+  (Λ : ↥(ModularCurve.rationalHeckeAlgebra p (ModularCurve.JZero N)) →+* K) :
+  (∀ (c : ℤ_[p]),
+      Λ ((algebraMap ℚ_[p] ↥(ModularCurve.rationalHeckeAlgebra p (ModularCurve.JZero N))) ↑c) =
+        (algebraMap O K) (i₀ c)) →
+    ∃ ρ,
+      (∀ (ℓ : ℕ) (hℓ : Nat.Prime ℓ),
+          ¬ℓ ∣ N * p →
+            ∀ (a : O),
+              Λ ⟨(ModularCurve.rationalHeckeRep p (ModularCurve.JZero N)) (ModularCurve.heckeGen ⟨ℓ, hℓ⟩), ⋯⟩ =
+                  (algebraMap O K) a →
+                ∀ (A : ValuationSubring (AlgebraicClosure ℚ)),
+                  A.LiesOverPrime ℓ →
+                    ∀ (σ : Gal(AlgebraicClosure ℚ/ℚ)),
+                      A.IsFrobeniusAt σ ℓ →
+                        LinearMap.charpoly (ρ.ρ σ) =
+                          Polynomial.X ^ 2 - Polynomial.C a * Polynomial.X + Polynomial.C ↑ℓ) ∧
+        ∀ (ℓ : ℕ), Nat.Prime ℓ → ¬ℓ ∣ N * p → ρ.IsUnramifiedAt ℓ
+'ModularCurve.heckeInputsAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCurve.heckeOperatorsCommuteBar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCurve.moduleFinite_padicInt_tateModule_jZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCurve.exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ModularCurve.exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ModularCurve.periodMap_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCurve.eichlerShimura_dim_parabolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ModularCurve.exists_galoisRepAdic_charpoly_frobenius_of_heckeChar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

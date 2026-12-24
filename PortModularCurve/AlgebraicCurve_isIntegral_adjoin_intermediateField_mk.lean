@@ -1,0 +1,62 @@
+/- Adapted from Anthropic FLT 6e837e75 (Apache-2.0). -/
+import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+import Mathlib.Algebra.Algebra.Subalgebra.Lattice
+import Mathlib.FieldTheory.IntermediateField.Basic
+import Level50Port
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+set_option linter.style.haveILetI false
+set_option linter.unusedSectionVars false
+set_option linter.unusedSimpArgs false
+set_option linter.unreachableTactic false
+set_option linter.unusedTactic false
+set_option linter.unusedVariables false
+set_option warn.classDefReducibility false
+set_option linter.deprecated false
+set_option linter.overlappingInstances false
+set_option backward.isDefEq.respectTransparency.types false
+
+namespace P2MW.S_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
+
+set_option autoImplicit false
+
+theorem solution {L F : Type*} [Field L] [Field F] [Algebra L F] (E : IntermediateField L F) {j x : F} (hj : j ∈ E) (hx : x ∈ E) (h : IsIntegral (Algebra.adjoin L {j}) x) : IsIntegral (Algebra.adjoin L {(⟨j, hj⟩ : E)}) (⟨x, hx⟩ : E) := by
+  have hmapeq : (Algebra.adjoin L {(⟨j, hj⟩ : E)}).map E.val
+      = Algebra.adjoin L {j} := by
+    rw [← Algebra.adjoin_image, Set.image_singleton]
+    rfl
+  let ψfwd : ↥(Algebra.adjoin L {(⟨j, hj⟩ : E)}) →ₐ[L] ↥(Algebra.adjoin L {j}) :=
+    (Subalgebra.equivOfEq _ _ hmapeq).toAlgHom.comp
+      (E.val.subalgebraMap (Algebra.adjoin L {(⟨j, hj⟩ : E)}))
+  have hcoeF : ∀ b : ↥(Algebra.adjoin L {(⟨j, hj⟩ : E)}),
+      ((ψfwd b : ↥(Algebra.adjoin L {j})) : F) = ((b : E) : F) := fun b => rfl
+  have hinjE : Function.Injective ((↑) : E → F) := Subtype.coe_injective
+  have hbij : Function.Bijective ψfwd := by
+    constructor
+    · intro a b hab
+      exact Subtype.ext (hinjE (by
+        have := congrArg (Subtype.val : ↥(Algebra.adjoin L {j}) → F) hab
+        rwa [hcoeF a, hcoeF b] at this))
+    · exact (Subalgebra.equivOfEq _ _ hmapeq).surjective.comp
+        (E.val.subalgebraMap_surjective _)
+  let e := RingEquiv.ofBijective ψfwd hbij
+  have hcoe : ∀ a : ↥(Algebra.adjoin L {j}),
+      (((e.symm a : ↥(Algebra.adjoin L {(⟨j, hj⟩ : E)})) : E) : F) = (a : F) := by
+    intro a
+    have h2 : ψfwd (e.symm a) = a := e.apply_symm_apply a
+    calc (((e.symm a : ↥(Algebra.adjoin L {(⟨j, hj⟩ : E)})) : E) : F)
+        = ((ψfwd (e.symm a) : ↥(Algebra.adjoin L {j})) : F) := (hcoeF _).symm
+      _ = (a : F) := by rw [h2]
+  letI : Algebra ↥(Algebra.adjoin L {(⟨j, hj⟩ : E)}) F :=
+    ((algebraMap E F).comp (algebraMap ↥(Algebra.adjoin L {(⟨j, hj⟩ : E)}) E)).toAlgebra
+  have hxT : IsIntegral ↥(Algebra.adjoin L {(⟨j, hj⟩ : E)}) x :=
+    IsIntegral.map_of_comp_eq e.symm.toRingHom (RingHom.id F)
+      (by ext a; exact hcoe a) h
+  let f : E →ₐ[↥(Algebra.adjoin L {(⟨j, hj⟩ : E)})] F :=
+    { toRingHom := (E.val : E →+* F), commutes' := fun t => rfl }
+  have hinjf : Function.Injective f := hinjE
+  exact (isIntegral_algHom_iff f hinjf).mp hxT
+
+end P2MW.S_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk
+
+theorem AlgebraicCurve.isIntegral_adjoin_intermediateField_mk {L F : Type*} [Field L] [Field F] [Algebra L F] (E : IntermediateField L F) {j x : F} (hj : j ∈ E) (hx : x ∈ E) (h : IsIntegral (Algebra.adjoin L {j}) x) : IsIntegral (Algebra.adjoin L {(⟨j, hj⟩ : E)}) (⟨x, hx⟩ : E) := by level50_revert_exact @_root_.P2MW.S_AlgebraicCurve_isIntegral_adjoin_intermediateField_mk.solution

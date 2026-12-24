@@ -1,0 +1,35 @@
+import PortModularCurve.ModularCurve_heckeInputsAll
+import PortModularCurve.ModularCurve_heckeOperatorsCommuteBar
+import PortModularCurve.ModularCurve_moduleFinite_padicInt_tateModule_jZero
+import PortModularCurve.ModularCurve_exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two
+import PortModularCurve.ModularCurve_exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice
+import PortModularCurve.ModularCurve_periodMap_injective
+import PortModularCurve.ModularCurve_eichlerShimura_dim_parabolic
+import PortModularCurve.ModularCurve_exists_galoisRepAdic_charpoly_frobenius_of_heckeChar
+
+/-!
+# Public API for `lean-modular-curves`
+
+This module imports the eight exported theorem families of the library and
+asks Lean to report their axiom dependencies. It deliberately does not add
+new mathematics; it provides a compact build target and stable import surface.
+-/
+
+#check ModularCurve.heckeInputsAll
+#check ModularCurve.heckeOperatorsCommuteBar
+#check ModularCurve.moduleFinite_padicInt_tateModule_jZero
+#check ModularCurve.exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two
+#check ModularCurve.exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice
+#check ModularCurve.periodMap_injective
+#check ModularCurve.eichlerShimura_dim_parabolic
+#check ModularCurve.exists_galoisRepAdic_charpoly_frobenius_of_heckeChar
+
+#print axioms ModularCurve.heckeInputsAll
+#print axioms ModularCurve.heckeOperatorsCommuteBar
+#print axioms ModularCurve.moduleFinite_padicInt_tateModule_jZero
+#print axioms ModularCurve.exists_heckeEquivariant_linearEquiv_rationalTateModule_jZero_fun_two
+#print axioms ModularCurve.exists_heckeEquivariant_addEquiv_pic0_complex_quotient_periodLattice
+#print axioms ModularCurve.periodMap_injective
+#print axioms ModularCurve.eichlerShimura_dim_parabolic
+#print axioms ModularCurve.exists_galoisRepAdic_charpoly_frobenius_of_heckeChar
+
