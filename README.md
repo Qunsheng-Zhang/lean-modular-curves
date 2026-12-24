@@ -4,7 +4,7 @@ A standalone source distribution of Lean 4 infrastructure for the modular
 curve \(X_0(N)\), its Jacobian \(J_0(N)\), Hecke correspondences and operators,
 cusp-form periods, and integral and rational Tate modules.
 
-Version `v0.1.0` selects a self-contained closure of 1,429 modules around eight
+Version `v0.1.2` selects a self-contained closure of 1,429 modules around eight
 exported interface theorems.
 
 ## Status and Provenance
